@@ -1,7 +1,8 @@
 body {
   font-family: Arial, sans-serif;
-  margin: 0;
+  margin: 0 auto;
   padding: 20px;
+  max-width: 1000px;
   color: #212529;
 }
 
@@ -29,6 +30,46 @@ nav a {
   margin: 0 10px;
 }
 
+/* Tarjetas de recuento */
+.targetes {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.targeta {
+  border: 1px solid #dee2e6;
+  border-radius: 6px;
+  padding: 16px;
+  text-align: center;
+}
+
+.targeta strong {
+  display: block;
+  font-size: 2rem;
+}
+
+.targeta span {
+  font-size: 0.85rem;
+  color: #495057;
+}
+
+/* Filtro */
+.filtre {
+  background: #f8f9fa;
+  border: 1px solid #dee2e6;
+  border-radius: 6px;
+  padding: 12px;
+  margin-bottom: 20px;
+}
+
+/* Barra con el botón de nueva incidencia */
+.barra-accions {
+  text-align: right;
+  margin-bottom: 10px;
+}
+
 /* Tabla */
 table {
   width: 100%;
@@ -40,19 +81,11 @@ th, td {
   border-bottom: 1px solid #dee2e6;
   padding: 10px;
   text-align: left;
+  font-size: 0.9rem;
 }
 
 th {
   background-color: #f8f9fa;
-}
-
-/* Filtro */
-.filtre {
-  background: #f8f9fa;
-  border: 1px solid #dee2e6;
-  border-radius: 6px;
-  padding: 12px;
-  margin-bottom: 20px;
 }
 
 /* Formulario */
@@ -80,6 +113,7 @@ input, textarea, select {
   border-radius: 4px;
   font-size: 0.75rem;
   font-weight: bold;
+  text-transform: capitalize;
 }
 
 .badge-obert { background: #ffc107; color: #000; }
@@ -89,7 +123,7 @@ input, textarea, select {
 .badge-mitjana { background: #ffc107; color: #000; }
 .badge-baixa { background: #0d6efd; color: #fff; }
 
-/* Botones de acciones */
+/* Botones */
 .btn {
   display: inline-block;
   padding: 4px 10px;
@@ -104,3 +138,4 @@ input, textarea, select {
 .btn-consultar { background: #6c757d; }
 .btn-editar { background: #198754; }
 .btn-eliminar { background: #dc3545; }
+.btn-nova { background: #0d6efd; padding: 8px 14px; font-size: 0.9rem; }

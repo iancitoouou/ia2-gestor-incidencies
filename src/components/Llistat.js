@@ -1,6 +1,5 @@
 import { escapeHtml } from "../escapeHtml.js";
-import { ESTATS } from "../services/incidenciesService.js";
-
+import { ESTATS, filtrarPerEstat } from "../services/incidenciesService.js";
 
 function classeEstat(estat) {
   if (estat === "obert") {
@@ -20,6 +19,22 @@ function classePrioritat(prioritat) {
     return "badge badge-mitjana";
   }
   return "badge badge-baixa";
+}
+
+function crearTargetes() {
+  const total = filtrarPerEstat("tots").length;
+  const obertes = filtrarPerEstat("obert").length;
+  const enProces = filtrarPerEstat("en procés").length;
+  const tancades = filtrarPerEstat("tancat").length;
+
+  return `
+    <div class="targetes">
+      <div class="targeta"><strong>${total}</strong><span>Total incidències</span></div>
+      <div class="targeta"><strong>${obertes}</strong><span>Obertes</span></div>
+      <div class="targeta"><strong>${enProces}</strong><span>En procés</span></div>
+      <div class="targeta"><strong>${tancades}</strong><span>Tancades</span></div>
+    </div>
+  `;
 }
 
 function crearFiltre(filtre) {
@@ -47,18 +62,28 @@ function crearFiltre(filtre) {
   `;
 }
 
+function crearBoto() {
+  return `
+    <div class="barra-accions">
+      <a class="btn btn-nova" href="#/incidencies/nova">+ Nova incidència</a>
+    </div>
+  `;
+}
+
 export function Llistat(incidencies, filtre, total) {
   if (total === 0) {
     return `
-      <h2>Llistat d'incidències</h2>
+      ${crearTargetes()}
+      ${crearBoto()}
       <p>No hi ha incidències</p>
     `;
   }
 
   if (incidencies.length === 0) {
     return `
-      <h2>Llistat d'incidències</h2>
+      ${crearTargetes()}
       ${crearFiltre(filtre)}
+      ${crearBoto()}
       <p>Cap incidència amb l'estat «${escapeHtml(filtre)}»</p>
     `;
   }
@@ -70,7 +95,9 @@ export function Llistat(incidencies, filtre, total) {
 
     files += `
       <tr>
+        <td>${i + 1}</td>
         <td>${escapeHtml(incidencia.titol)}</td>
+        <td>${escapeHtml(incidencia.descripcio)}</td>
         <td><span class="${classeEstat(incidencia.estat)}">${escapeHtml(incidencia.estat)}</span></td>
         <td><span class="${classePrioritat(incidencia.prioritat)}">${escapeHtml(incidencia.prioritat)}</span></td>
         <td>${escapeHtml(incidencia.assignat)}</td>
@@ -85,12 +112,15 @@ export function Llistat(incidencies, filtre, total) {
   }
 
   return `
-    <h2>Llistat d'incidències</h2>
+    ${crearTargetes()}
     ${crearFiltre(filtre)}
+    ${crearBoto()}
     <table>
       <thead>
         <tr>
+          <th>ID</th>
           <th>Títol</th>
+          <th>Descripció</th>
           <th>Estat</th>
           <th>Prioritat</th>
           <th>Assignat</th>
@@ -102,5 +132,3 @@ export function Llistat(incidencies, filtre, total) {
     </table>
   `;
 }
-
-
