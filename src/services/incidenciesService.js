@@ -22,3 +22,15 @@ function llegir() {
 export function obtenirIncidencies() {
   return llegir();
 }
+
+export function obtenirPerId(id) {
+  const incidencies = llegir();
+
+  for (let i = 0; i < incidencies.length; i++) {
+    if (incidencies[i].id === id) {
+      return incidencies[i];
+    }
+  }
+
+  return null;
+}
