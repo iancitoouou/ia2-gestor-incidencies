@@ -34,3 +34,78 @@ export function obtenirPerId(id) {
 
   return null;
 }
+
+function escriure(llista) {
+  dades = [...llista];
+}
+
+function esBuit(text) {
+  for (let i = 0; i < text.length; i++) {
+    if (text[i] !== " " && text[i] !== "\n" && text[i] !== "\t") {
+      return false;
+    }
+  }
+
+  return true;
+}
+
+export function validar(camps) {
+   const errors = {
+    titol: "",
+    descripcio: "",
+    assignat: "",
+    estat: "",
+    prioritat: "",
+  };
+
+  if (esBuit(camps.titol)) {
+    errors.titol = "El títol és obligatori.";
+  }
+  if (esBuit(camps.descripcio)) {
+    errors.descripcio = "La descripció és obligatòria.";
+  }
+  if (esBuit(camps.assignat)) {
+    errors.assignat = "La persona assignada és obligatòria.";
+  }
+  if (!ESTATS.includes(camps.estat)) {
+    errors.estat = "L'estat no és vàlid.";
+  }
+  if (!PRIORITATS.includes(camps.prioritat)) {
+    errors.prioritat = "La prioritat no és vàlida.";
+  }
+
+  return errors;
+}
+
+function dataAvui() {
+  const avui = new Date();
+  let mes = avui.getMonth() + 1;
+  let dia = avui.getDate();
+
+  if (mes < 10) {
+    mes = "0" + mes;
+  }
+  if (dia < 10) {
+    dia = "0" + dia;
+  }
+
+  return avui.getFullYear() + "-" + mes + "-" + dia;
+}
+
+export function crearIncidencia(camps) {
+  const nova = {
+    id: "inc-" + Date.now(),
+    titol: camps.titol,
+    descripcio: camps.descripcio,
+    estat: camps.estat,
+    prioritat: camps.prioritat,
+    dataCreacio: dataAvui(),
+    assignat: camps.assignat,
+  };
+
+  const llista = llegir();
+  llista.push(nova);
+  escriure(llista);
+
+  return nova;
+}

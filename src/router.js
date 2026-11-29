@@ -2,6 +2,9 @@ export function interpretarRuta(hash) {
   if (hash === "" || hash === "#/incidencies") {
     return { vista: "llistat" };
   }
+  if (hash === "#/incidencies/nova") {
+    return { vista: "nova" };
+  }
 
   const iniciDetall = "#/incidencies/";
   let inici = "";
