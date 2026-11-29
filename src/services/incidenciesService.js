@@ -133,3 +133,34 @@ export function actualitzarIncidencia(id, camps) {
 
   return null;
 }
+
+export function eliminarIncidencia(id) {
+  const llista = llegir();
+  const novaLlista = [];
+
+  for (let i = 0; i < llista.length; i++) {
+    if (llista[i].id !== id) {
+      novaLlista.push(llista[i]);
+    }
+  }
+
+  escriure(novaLlista);
+}
+
+export function filtrarPerEstat(estat) {
+  const llista = llegir();
+
+  if (estat === "tots") {
+    return llista;
+  }
+
+  const resultat = [];
+
+  for (let i = 0; i < llista.length; i++) {
+    if (llista[i].estat === estat) {
+      resultat.push(llista[i]);
+    }
+  }
+
+  return resultat;
+}
