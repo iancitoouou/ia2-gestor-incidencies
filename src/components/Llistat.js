@@ -1,6 +1,27 @@
 import { escapeHtml } from "../escapeHtml.js";
 import { ESTATS } from "../services/incidenciesService.js";
 
+
+function classeEstat(estat) {
+  if (estat === "obert") {
+    return "badge badge-obert";
+  }
+  if (estat === "en procés") {
+    return "badge badge-proces";
+  }
+  return "badge badge-tancat";
+}
+
+function classePrioritat(prioritat) {
+  if (prioritat === "alta") {
+    return "badge badge-alta";
+  }
+  if (prioritat === "mitjana") {
+    return "badge badge-mitjana";
+  }
+  return "badge badge-baixa";
+}
+
 function crearFiltre(filtre) {
   let opcions = "";
 
@@ -50,8 +71,8 @@ export function Llistat(incidencies, filtre, total) {
     files += `
       <tr>
         <td>${escapeHtml(incidencia.titol)}</td>
-        <td>${escapeHtml(incidencia.estat)}</td>
-        <td>${escapeHtml(incidencia.prioritat)}</td>
+        <td><span class="${classeEstat(incidencia.estat)}">${escapeHtml(incidencia.estat)}</span></td>
+        <td><span class="${classePrioritat(incidencia.prioritat)}">${escapeHtml(incidencia.prioritat)}</span></td>
         <td>${escapeHtml(incidencia.assignat)}</td>
         <td>${escapeHtml(incidencia.dataCreacio)}</td>
         <td>
