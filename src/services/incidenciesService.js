@@ -146,3 +146,21 @@ export function eliminarIncidencia(id) {
 
   escriure(novaLlista);
 }
+
+export function filtrarPerEstat(estat) {
+  const llista = llegir();
+
+  if (estat === "tots") {
+    return llista;
+  }
+
+  const resultat = [];
+
+  for (let i = 0; i < llista.length; i++) {
+    if (llista[i].estat === estat) {
+      resultat.push(llista[i]);
+    }
+  }
+
+  return resultat;
+}

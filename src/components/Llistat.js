@@ -1,9 +1,45 @@
 import { escapeHtml } from "../escapeHtml.js";
+import { ESTATS } from "../services/incidenciesService.js";
 
-export function Llistat(incidencies) {
+function crearFiltre(filtre) {
+  let opcions = "";
 
-    if (incidencies.length === 0) {
-    return "<p> No hi ha incidències </p>";
+  if (filtre === "tots") {
+    opcions += `<option value="tots" selected>Tots</option>`;
+  } else {
+    opcions += `<option value="tots">Tots</option>`;
+  }
+
+  for (let i = 0; i < ESTATS.length; i++) {
+    if (ESTATS[i] === filtre) {
+      opcions += `<option value="${ESTATS[i]}" selected>${ESTATS[i]}</option>`;
+    } else {
+      opcions += `<option value="${ESTATS[i]}">${ESTATS[i]}</option>`;
+    }
+  }
+
+  return `
+    <label>
+      Filtrar per estat
+      <select data-action="filtrar">${opcions}</select>
+    </label>
+  `;
+}
+
+export function Llistat(incidencies, filtre, total) {
+  if (total === 0) {
+    return `
+      <h2>Llistat d'incidències</h2>
+      <p>No hi ha incidències</p>
+    `;
+  }
+
+  if (incidencies.length === 0) {
+    return `
+      <h2>Llistat d'incidències</h2>
+      ${crearFiltre(filtre)}
+      <p>Cap incidència amb l'estat «${escapeHtml(filtre)}»</p>
+    `;
   }
 
   let files = "";
@@ -21,7 +57,7 @@ export function Llistat(incidencies) {
         <td>
           <a href="#/incidencies/${escapeHtml(incidencia.id)}">Consultar</a>
           <a href="#/incidencies/${escapeHtml(incidencia.id)}/editar">Editar</a>
-          <button type="button" name="eliminar" value="${escapeHtml(incidencia.id)}">Eliminar</button>
+          <button type="button" data-action="eliminar" data-id="${escapeHtml(incidencia.id)}">Eliminar</button>
         </td>
       </tr>
     `;
@@ -29,6 +65,7 @@ export function Llistat(incidencies) {
 
   return `
     <h2>Llistat d'incidències</h2>
+    ${crearFiltre(filtre)}
     <table>
       <thead>
         <tr>
@@ -44,4 +81,5 @@ export function Llistat(incidencies) {
     </table>
   `;
 }
+
 

@@ -10,6 +10,7 @@ import {
   crearIncidencia,
   actualitzarIncidencia,
   eliminarIncidencia,
+  filtrarPerEstat,
 } from "./services/incidenciesService.js";
 import { interpretarRuta } from "./router.js";
 
@@ -27,6 +28,7 @@ app.innerHTML = `
 `;
 
 const vista = document.querySelector("#vista");
+let filtreEstat = "tots";
 
 const errorsBuits = {
   titol: "",
@@ -40,7 +42,15 @@ function pintar() {
   const ruta = interpretarRuta(window.location.hash);
 
   if (ruta.vista === "llistat") {
-    vista.innerHTML = Llistat(obtenirIncidencies());
+    if (obtenirIncidencies().length === 0) {
+      filtreEstat = "tots";
+    }
+
+    vista.innerHTML = Llistat(
+      filtrarPerEstat(filtreEstat),
+      filtreEstat,
+      obtenirIncidencies().length
+    );;
   } else if (ruta.vista === "nova") {
     const valors = {
       titol: "",
@@ -106,14 +116,21 @@ app.addEventListener("submit", function (event) {
 });
 
 app.addEventListener("click", function (event) {
-  if (event.target.name === "eliminar") {
-    const id = event.target.value;
+  if (event.target.dataset.action === "eliminar") {
+    const id = event.target.dataset.id;
     const confirmat = window.confirm("Vols eliminar aquesta incidència?");
 
     if (confirmat) {
       eliminarIncidencia(id);
       pintar();
     }
+  }
+});
+
+app.addEventListener("change", function (event) {
+  if (event.target.dataset.action === "filtrar") {
+    filtreEstat = event.target.value;
+    pintar();
   }
 });
 
