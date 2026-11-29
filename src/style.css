@@ -2,32 +2,60 @@ body {
   font-family: Arial, sans-serif;
   margin: 0;
   padding: 20px;
+  color: #212529;
 }
 
+/* Cabecera azul */
 header {
-  border-bottom: 3px solid blue;
+  background: #0d6efd;
+  color: white;
+  text-align: center;
+  padding: 20px;
+  border-radius: 8px;
   margin-bottom: 20px;
 }
 
+header h1 {
+  margin: 0 0 5px;
+}
+
+header p {
+  margin: 0 0 12px;
+  font-size: 0.9rem;
+}
+
+nav a {
+  color: white;
+  margin: 0 10px;
+}
+
+/* Tabla */
 table {
   width: 100%;
   border-collapse: collapse;
+  border: 1px solid #dee2e6;
 }
 
 th, td {
-  border: 1px solid #ccc;
+  border-bottom: 1px solid #dee2e6;
   padding: 10px;
   text-align: left;
 }
 
 th {
-  background-color: #eee;
+  background-color: #f8f9fa;
 }
 
-nav a {
-  margin-right: 15px;
+/* Filtro */
+.filtre {
+  background: #f8f9fa;
+  border: 1px solid #dee2e6;
+  border-radius: 6px;
+  padding: 12px;
+  margin-bottom: 20px;
 }
 
+/* Formulario */
 label {
   display: block;
   margin-bottom: 12px;
@@ -45,6 +73,7 @@ input, textarea, select {
   color: red;
 }
 
+/* Etiquetas de estado y prioridad */
 .badge {
   display: inline-block;
   padding: 2px 8px;
@@ -59,3 +88,19 @@ input, textarea, select {
 .badge-alta { background: #dc3545; color: #fff; }
 .badge-mitjana { background: #ffc107; color: #000; }
 .badge-baixa { background: #0d6efd; color: #fff; }
+
+/* Botones de acciones */
+.btn {
+  display: inline-block;
+  padding: 4px 10px;
+  border: none;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  color: white;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn-consultar { background: #6c757d; }
+.btn-editar { background: #198754; }
+.btn-eliminar { background: #dc3545; }

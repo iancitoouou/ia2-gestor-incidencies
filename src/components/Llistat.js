@@ -40,7 +40,7 @@ function crearFiltre(filtre) {
   }
 
   return `
-    <label>
+    <label class="filtre">
       Filtrar per estat
       <select data-action="filtrar">${opcions}</select>
     </label>
@@ -76,9 +76,9 @@ export function Llistat(incidencies, filtre, total) {
         <td>${escapeHtml(incidencia.assignat)}</td>
         <td>${escapeHtml(incidencia.dataCreacio)}</td>
         <td>
-          <a href="#/incidencies/${escapeHtml(incidencia.id)}">Consultar</a>
-          <a href="#/incidencies/${escapeHtml(incidencia.id)}/editar">Editar</a>
-          <button type="button" data-action="eliminar" data-id="${escapeHtml(incidencia.id)}">Eliminar</button>
+          <a class="btn btn-consultar" href="#/incidencies/${escapeHtml(incidencia.id)}">Consultar</a>
+          <a class="btn btn-editar" href="#/incidencies/${escapeHtml(incidencia.id)}/editar">Editar</a>
+          <button type="button" class="btn btn-eliminar" data-action="eliminar" data-id="${escapeHtml(incidencia.id)}">Eliminar</button>
         </td>
       </tr>
     `;
