@@ -18,11 +18,10 @@ const app = document.querySelector("#app");
 
 app.innerHTML = `
   <header>
-    <h1>Gestor d'incidències</h1>
+    <h1>🔧 Gestor d'Incidències Informàtiques</h1>
+    <p>Sistema de gestió d'incidències per al departament d'IT</p>
     <nav>
-      <a href="#/incidencies">Llistat</a>
-      <a href="#/incidencies/nova">Nova incidència</a>
-    </nav>
+      <a href="#/incidencies">Llistat</a>    </nav>
   </header>
   <main id="vista"></main>
 `;
