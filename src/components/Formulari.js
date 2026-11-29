@@ -16,9 +16,17 @@ function crearOpcions(llista, seleccionada) {
   return opcions;
 }
 
-export function Formulari(valors, errors) {
+export function Formulari(valors, errors, id) {
+  let titolPagina = "Nova incidència";
+  let rutaCancelar = "#/incidencies";
+
+  if (id !== "") {
+    titolPagina = "Editar incidència";
+    rutaCancelar = "#/incidencies/" + id;
+  }
+
   return `
-    <h2>Nova incidència</h2>
+    <h2>${titolPagina}</h2>
 
     <form id="formulari" novalidate>
       <label>
@@ -52,6 +60,30 @@ export function Formulari(valors, errors) {
       </label>
 
       <button type="submit">Desar</button>
+      <a href="${rutaCancelar}">Cancel·lar</a>
     </form>
   `;
+}
+
+export function actualitzarIncidencia(id, camps) {
+  const llista = llegir();
+
+  for (let i = 0; i < llista.length; i++) {
+    if (llista[i].id === id) {
+      llista[i] = {
+        id: llista[i].id,
+        titol: camps.titol,
+        descripcio: camps.descripcio,
+        estat: camps.estat,
+        prioritat: camps.prioritat,
+        dataCreacio: llista[i].dataCreacio,
+        assignat: camps.assignat,
+      };
+
+      escriure(llista);
+      return llista[i];
+    }
+  }
+
+  return null;
 }

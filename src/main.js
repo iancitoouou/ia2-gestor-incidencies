@@ -8,6 +8,7 @@ import {
   obtenirPerId,
   validar,
   crearIncidencia,
+  actualitzarIncidencia,
 } from "./services/incidenciesService.js";
 import { interpretarRuta } from "./router.js";
 
@@ -26,6 +27,14 @@ app.innerHTML = `
 
 const vista = document.querySelector("#vista");
 
+const errorsBuits = {
+  titol: "",
+  descripcio: "",
+  estat: "",
+  prioritat: "",
+  assignat: "",
+};
+
 function pintar() {
   const ruta = interpretarRuta(window.location.hash);
 
@@ -39,28 +48,22 @@ function pintar() {
       prioritat: "mitjana",
       assignat: "",
     };
-    const errors = {
-      titol: "",
-      descripcio: "",
-      estat: "",
-      prioritat: "",
-      assignat: "",
-    };
-    vista.innerHTML = Formulari(valors, errors);
-  } else if (ruta.vista === "detall") {
+    vista.innerHTML = Formulari(valors, errorsBuits, "");
+  } else if (ruta.vista === "detall" || ruta.vista === "editar") {
     const incidencia = obtenirPerId(ruta.id);
 
     if (incidencia === null) {
       vista.innerHTML = NoTrobat("No existeix cap incidència amb aquest ID.");
-    } else {
+    } else if (ruta.vista === "detall") {
       vista.innerHTML = Detall(incidencia);
+    } else {
+      vista.innerHTML = Formulari(incidencia, errorsBuits, incidencia.id);
     }
   } else {
     vista.innerHTML = NoTrobat("Aquesta ruta no existeix.");
   }
 }
 
-// Es registra una sola vegada sobre #app
 app.addEventListener("submit", function (event) {
   event.preventDefault();
 
@@ -73,6 +76,12 @@ app.addEventListener("submit", function (event) {
   };
 
   const errors = validar(valors);
+  const ruta = interpretarRuta(window.location.hash);
+
+  let id = "";
+  if (ruta.vista === "editar") {
+    id = ruta.id;
+  }
 
   if (
     errors.titol === "" &&
@@ -81,10 +90,17 @@ app.addEventListener("submit", function (event) {
     errors.prioritat === "" &&
     errors.assignat === ""
   ) {
-    const nova = crearIncidencia(valors);
-    window.location.hash = "#/incidencies/" + nova.id;
+    let desada;
+
+    if (id === "") {
+      desada = crearIncidencia(valors);
+    } else {
+      desada = actualitzarIncidencia(id, valors);
+    }
+
+    window.location.hash = "#/incidencies/" + desada.id;
   } else {
-    vista.innerHTML = Formulari(valors, errors);
+    vista.innerHTML = Formulari(valors, errors, id);
   }
 });
 

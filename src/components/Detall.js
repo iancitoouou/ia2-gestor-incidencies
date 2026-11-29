@@ -10,6 +10,7 @@ export function Detall(incidencia) {
     <p><strong>Prioritat:</strong> ${escapeHtml(incidencia.prioritat)}</p>
     <p><strong>Data de creació:</strong> ${escapeHtml(incidencia.dataCreacio)}</p>
     <p><strong>Assignat a:</strong> ${escapeHtml(incidencia.assignat)}</p>
+    <a href="#/incidencies/${escapeHtml(incidencia.id)}/editar">Editar</a>
     <a href="#/incidencies">Tornar al llistat</a>
   `;
 }

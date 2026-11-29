@@ -109,3 +109,27 @@ export function crearIncidencia(camps) {
 
   return nova;
 }
+
+
+export function actualitzarIncidencia(id, camps) {
+  const llista = llegir();
+
+  for (let i = 0; i < llista.length; i++) {
+    if (llista[i].id === id) {
+      llista[i] = {
+        id: llista[i].id,
+        titol: camps.titol,
+        descripcio: camps.descripcio,
+        estat: camps.estat,
+        prioritat: camps.prioritat,
+        dataCreacio: llista[i].dataCreacio,
+        assignat: camps.assignat,
+      };
+
+      escriure(llista);
+      return llista[i];
+    }
+  }
+
+  return null;
+}
