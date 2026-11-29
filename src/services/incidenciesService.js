@@ -13,10 +13,17 @@ const dadesInicials = [
   },
 ];
 
-let dades = [...dadesInicials];
+const NOM_DADES = "incidencies";
 
 function llegir() {
-  return [...dades];
+  const text = localStorage.getItem(NOM_DADES);
+
+  if (text === null) {
+    escriure(dadesInicials);
+    return [...dadesInicials];
+  }
+
+  return JSON.parse(text);
 }
 
 export function obtenirIncidencies() {
@@ -36,7 +43,7 @@ export function obtenirPerId(id) {
 }
 
 function escriure(llista) {
-  dades = [...llista];
+  localStorage.setItem(NOM_DADES, JSON.stringify(llista));
 }
 
 function esBuit(text) {
