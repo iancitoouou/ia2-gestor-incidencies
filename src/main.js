@@ -9,6 +9,7 @@ import {
   validar,
   crearIncidencia,
   actualitzarIncidencia,
+  eliminarIncidencia,
 } from "./services/incidenciesService.js";
 import { interpretarRuta } from "./router.js";
 
@@ -101,6 +102,18 @@ app.addEventListener("submit", function (event) {
     window.location.hash = "#/incidencies/" + desada.id;
   } else {
     vista.innerHTML = Formulari(valors, errors, id);
+  }
+});
+
+app.addEventListener("click", function (event) {
+  if (event.target.name === "eliminar") {
+    const id = event.target.value;
+    const confirmat = window.confirm("Vols eliminar aquesta incidència?");
+
+    if (confirmat) {
+      eliminarIncidencia(id);
+      pintar();
+    }
   }
 });
 

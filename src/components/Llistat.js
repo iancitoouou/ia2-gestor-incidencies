@@ -21,6 +21,7 @@ export function Llistat(incidencies) {
         <td>
           <a href="#/incidencies/${escapeHtml(incidencia.id)}">Consultar</a>
           <a href="#/incidencies/${escapeHtml(incidencia.id)}/editar">Editar</a>
+          <button type="button" name="eliminar" value="${escapeHtml(incidencia.id)}">Eliminar</button>
         </td>
       </tr>
     `;
@@ -43,3 +44,4 @@ export function Llistat(incidencies) {
     </table>
   `;
 }
+
