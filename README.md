@@ -1,1 +1,0 @@
-# ia2-gestor-incidencies
