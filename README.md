@@ -14,3 +14,15 @@
 - ID inexistente: muestra el mensaje de error
 - Ruta inexistente: muestra el mensaje de error
 - `npm run build` y `npm run preview`:  funciona perfectamente sin ningun error y se actualiza
+
+## Comprobaciones E03
+
+- crea la incidencia y muestra su detalle y todo
+- muestra los 3 errores cuando no pongo datos
+- Campos solo con espacios: se rechazan y no me deja guardar basicamente
+- Edición se guardan los cambios y se conservan el ID y la fecha.
+- Cancelar: no guarda los cambioss
+- Error al editar: se muestra el mensaje de error
+- Pasar de editar a nueva: el formulario sale vacío del tiron
+- Editar una incidencia: no cambia las demás, ninguna
+- `npm run build` y `npm run preview`: Funciona todo perfectamentee

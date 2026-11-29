@@ -3,25 +3,33 @@ export function interpretarRuta(hash) {
     return { vista: "llistat" };
   }
 
+  if (hash === "#/incidencies/nova") {
+    return { vista: "nova" };
+  }
+
   const iniciDetall = "#/incidencies/";
   let inici = "";
   let id = "";
-  let teBarra = false;
+  let final = "";
 
   for (let i = 0; i < hash.length; i++) {
     if (i < iniciDetall.length) {
       inici += hash[i];
+    } else if (hash[i] === "/" || final !== "") {
+      final += hash[i];
     } else {
       id += hash[i];
-
-      if (hash[i] === "/") {
-        teBarra = true;
-      }
     }
   }
 
-  if (inici === iniciDetall && id !== "" && teBarra === false) {
-    return { vista: "detall", id: id };
+  if (inici === iniciDetall && id !== "") {
+    if (final === "") {
+      return { vista: "detall", id: id };
+    }
+
+    if (final === "/editar") {
+      return { vista: "editar", id: id };
+    }
   }
 
   return { vista: "desconeguda" };

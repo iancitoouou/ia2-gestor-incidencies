@@ -18,7 +18,10 @@ export function Llistat(incidencies) {
         <td>${escapeHtml(incidencia.prioritat)}</td>
         <td>${escapeHtml(incidencia.assignat)}</td>
         <td>${escapeHtml(incidencia.dataCreacio)}</td>
-        <td><a href="#/incidencies/${escapeHtml(incidencia.id)}">Consultar</a></td>
+        <td>
+          <a href="#/incidencies/${escapeHtml(incidencia.id)}">Consultar</a>
+          <a href="#/incidencies/${escapeHtml(incidencia.id)}/editar">Editar</a>
+        </td>
       </tr>
     `;
   }

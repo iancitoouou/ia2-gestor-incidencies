@@ -23,3 +23,24 @@ th, td {
 th {
   background-color: #eee;
 }
+
+nav a {
+  margin-right: 15px;
+}
+
+label {
+  display: block;
+  margin-bottom: 12px;
+}
+
+input, textarea, select {
+  display: block;
+  width: 300px;
+  max-width: 100%;
+  padding: 6px;
+}
+
+.error {
+  display: block;
+  color: red;
+}
