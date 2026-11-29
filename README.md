@@ -26,3 +26,16 @@
 - Pasar de editar a nueva: el formulario sale vacío del tiron
 - Editar una incidencia: no cambia las demás, ninguna
 - `npm run build` y `npm run preview`: Funciona todo perfectamentee
+
+## Comprobaciones E04
+
+- Eliminar: la incidencia desaparece del listado
+- Eliminar y cancelar: la incidencia se conserva
+- Crear dos incidencias y eliminar una: solo se borra esa
+- Cambiar de pantalla y eliminar: la confirmación sale una sola vez
+- Filtro Tots, obert, en procés y tancat: muestra solo las incidencias de cada estado
+- Estado sin incidencias: muestra "Cap incidència amb l'estat" y no el mensaje de lista vacía
+- Editar una incidencia del filtro cambiándole el estado: deja de aparecer en ese filtro
+- Eliminar con el filtro activo: se borra solo esa y el filtro se mantiene
+- Eliminar todas: se muestra "No hi ha incidències"
+- `npm run build` y `npm run preview`: Funciona todo perfectamentee tmb
